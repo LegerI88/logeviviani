@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accueil – Lycée Isabelle Viviani – Scénario 1ère MA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+  :root {
+    --brand:   #1B3F6E;
+    --brand2:  #142d52;
+    --accent:  #C8A84B;
+    --light:   #f5f7fa;
+    --warm:    #fdfaf4;
+    --pole1:   #1B3F6E;
+    --pole2:   #1a6b4a;
+    --pole3:   #8B3A8B;
+    --text:    #1a1a1a;
+    --muted:   #666;
+    --border:  #dde3eb;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', sans-serif; background: #eef1f5; color: var(--text); font-size: 15px; }
+
+  /* HEADER */
+  .site-header { background: var(--brand2); color: white; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 14px rgba(0,0,0,.35); }
+  .header-top { display: flex; align-items: center; gap: 18px; padding: 13px 28px; border-bottom: 3px solid var(--accent); }
+  .logo-badge { background: var(--accent); color: var(--brand2); font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; padding: 8px 16px; border-radius: 4px; line-height: 1.3; text-align: center; white-space: nowrap; }
+  .header-info h1 { font-size: 1.05rem; font-weight: 700; color: white; letter-spacing: .4px; }
+  .header-info p  { font-size: .8rem; color: #b0bec5; margin-top: 2px; }
+  .header-actions { display: flex; gap: 10px; padding: 9px 28px; background: #0f2340; }
+  .btn-action { padding: 7px 16px; border-radius: 5px; border: none; cursor: pointer; font-size: .82rem; font-weight: 600; font-family: 'Inter', sans-serif; transition: all .2s; }
+  .btn-print { background: #334e68; color: white; }
+  .btn-pdf   { background: var(--accent); color: var(--brand2); }
+  .btn-action:hover { opacity: .85; transform: translateY(-1px); }
+
+  /* NAV */
+  .nav-bar { background: #0f2340; display: flex; gap: 4px; padding: 0 28px; overflow-x: auto; }
+  .nav-btn { background: none; border: none; border-bottom: 3px solid transparent; color: #90a4ae; cursor: pointer; font-family: 'Inter', sans-serif; font-size: .82rem; font-weight: 600; padding: 11px 16px; white-space: nowrap; transition: all .2s; }
+  .nav-btn:hover { color: white; }
+  .nav-btn.active { color: white; }
+  .nav-btn.p1.active { border-bottom-color: var(--accent); }
+  .nav-btn.p2.active { border-bottom-color: #4db68c; }
+  .nav-btn.p3.active { border-bottom-color: #ce93d8; }
+  .nav-btn.info.active { border-bottom-color: var(--accent); }
+
+  /* MAIN */
+  .main { max-width: 1100px; margin: 0 auto; padding: 28px 18px; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* HERO */
+  .hero { background: var(--brand2); border-radius: 12px; overflow: hidden; display: grid; grid-template-columns: 1.2fr 1fr; margin-bottom: 26px; }
+  .hero-text { padding: 32px 36px; display: flex; flex-direction: column; justify-content: center; }
+  .hero-text .etab { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--accent); line-height: 1.2; }
+  .hero-text .sub  { color: #b0bec5; font-size: .9rem; margin-top: 10px; line-height: 1.7; }
+  .hero-visual { background: linear-gradient(135deg,#1a3355,#0f2340); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 28px; gap: 12px; }
+  .badge-row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .badge { background: rgba(200,168,75,.15); border: 1px solid var(--accent); color: var(--accent); font-size: .8rem; font-weight: 700; padding: 6px 14px; border-radius: 20px; letter-spacing: .5px; }
+  .badge.white { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.2); color: white; }
+
+  /* INFO GRID */
+  .info-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(210px,1fr)); gap: 14px; margin-bottom: 24px; }
+  .info-card { background: white; border-radius: 10px; padding: 18px; border-left: 4px solid var(--brand); box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+  .info-card h3 { font-size: .75rem; text-transform: uppercase; color: var(--muted); letter-spacing: 1px; margin-bottom: 8px; }
+  .info-card p, .info-card li { font-size: .87rem; line-height: 1.75; }
+  .info-card ul { padding-left: 15px; }
+  .info-card.green  { border-left-color: var(--pole2); }
+  .info-card.purple { border-left-color: var(--pole3); }
+  .info-card.gold   { border-left-color: var(--accent); }
+
+  .poles-overview { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-bottom: 24px; }
+  .pole-card { border-radius: 10px; padding: 20px; color: white; position: relative; overflow: hidden; }
+  .pole-card.p1 { background: var(--pole1); }
+  .pole-card.p2 { background: var(--pole2); }
+  .pole-card.p3 { background: var(--pole3); }
+  .pole-card .pnum { font-family: 'Playfair Display', serif; font-size: 3rem; opacity: .15; position: absolute; top: 6px; right: 14px; line-height: 1; }
+  .pole-card h3 { font-size: .95rem; font-weight: 700; margin-bottom: 8px; }
+  .pole-card ul { padding-left: 15px; font-size: .82rem; opacity: .9; line-height: 1.8; }
+
+  .disclaimer { background: #fffbea; border: 1px solid #ffe082; border-left: 4px solid var(--accent); border-radius: 8px; padding: 13px 17px; font-size: .8rem; color: #555; line-height: 1.6; }
+
+  /* POLE HEADER */
+  .pole-header { display: flex; align-items: center; gap: 18px; padding: 22px 26px; border-radius: 10px; margin-bottom: 22px; background: white; box-shadow: 0 2px 10px rgba(0,0,0,.07); }
+  .pole-header.p1 { border-left: 6px solid var(--pole1); }
+  .pole-header.p2 { border-left: 6px solid var(--pole2); }
+  .pole-header.p3 { border-left: 6px solid var(--pole3); }
+  .pole-number { font-family: 'Playfair Display', serif; font-size: 3.2rem; line-height: 1; opacity: .12; }
+  .p1 .pole-number { color: var(--pole1); }
+  .p2 .pole-number { color: var(--pole2); }
+  .p3 .pole-number { color: var(--pole3); }
+  .pole-header h2 { font-size: 1.2rem; font-weight: 700; }
+  .pole-header p  { font-size: .84rem; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+
+  /* MISSION */
+  .mission { background: white; border-radius: 10px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,.06); overflow: hidden; }
+  .mission-header { display: flex; align-items: center; gap: 14px; padding: 15px 20px; cursor: pointer; color: white; user-select: none; transition: opacity .2s; }
+  .mission-header:hover { opacity: .92; }
+  .p1 .mission-header { background: var(--pole1); }
+  .p2 .mission-header { background: var(--pole2); }
+  .p3 .mission-header { background: var(--pole3); }
+  .mission-num { font-family: 'Playfair Display', serif; font-size: 1.6rem; opacity: .65; min-width: 36px; }
+  .mission-header h3 { font-size: .98rem; font-weight: 600; flex: 1; }
+  .mission-header .sub { font-size: .77rem; opacity: .85; margin-top: 2px; }
+  .mission-tag { background: rgba(255,255,255,.18); border-radius: 12px; padding: 3px 12px; font-size: .74rem; font-weight: 600; white-space: nowrap; }
+  .toggle-icon { font-size: .9rem; transition: transform .3s; opacity: .7; }
+  .mission.open .toggle-icon { transform: rotate(180deg); }
+  .mission-body { display: none; padding: 22px; border-top: 1px solid var(--border); flex-direction: column; gap: 18px; }
+  .mission.open .mission-body { display: flex; }
+
+  /* BLOCS */
+  .mission-block { display: flex; flex-direction: column; gap: 9px; }
+  .block-title { font-size: .77rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding: 5px 11px; border-radius: 4px; display: inline-block; }
+  .block-title.contexte  { background: #fff3cd; color: #856404; }
+  .block-title.taches    { background: #dbeafe; color: #1e40af; }
+  .block-title.ressources{ background: #dcfce7; color: #166534; }
+  .block-title.annexe    { background: #f3e8ff; color: #6b21a8; }
+  .block-title.auto      { background: #fee2e2; color: #991b1b; }
+
+  .context-box { background: var(--warm); border: 1px solid #eedfc4; border-radius: 8px; padding: 15px 18px; font-size: .88rem; line-height: 1.75; }
+  .bubble { background: white; border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: 9px 15px; margin: 9px 0; font-style: italic; color: #444; font-size: .88rem; }
+
+  .taches-list { list-style: none; display: flex; flex-direction: column; gap: 5px; padding: 0; }
+  .taches-list li { background: #eff6ff; border-left: 3px solid #3b82f6; border-radius: 0 6px 6px 0; padding: 9px 13px; font-size: .88rem; line-height: 1.6; }
+
+  .ressource-item { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 13px 17px; font-size: .87rem; }
+  .res-title { font-weight: 700; color: #166534; margin-bottom: 7px; font-size: .85rem; }
+  .ressource-item ul { padding-left: 17px; line-height: 1.85; }
+
+  /* ANNEXES */
+  .annexe-box { background: #faf5ff; border: 1px solid #ddd6fe; border-radius: 8px; padding: 17px; }
+  .ann-title { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: #6b21a8; margin-bottom: 11px; padding-bottom: 6px; border-bottom: 1px solid #ddd6fe; }
+  table.annexe-table { width: 100%; border-collapse: collapse; font-size: .86rem; margin-top: 6px; }
+  .annexe-table th { background: #1B3F6E; color: white; padding: 8px 11px; text-align: left; font-size: .81rem; font-weight: 600; }
+  .annexe-table td { padding: 8px 11px; border: 1px solid #e0d4fa; vertical-align: top; line-height: 1.5; }
+  .annexe-table tr:nth-child(even) td { background: #f5f0ff; }
+
+  /* CHAMPS ÉDITABLES */
+  .editable { min-height: 36px; background: #fffef5 !important; border: 1.5px dashed #f59e0b !important; border-radius: 4px; padding: 5px 9px !important; cursor: text; outline: none; transition: all .2s; }
+  .editable:focus { background: #fffbea !important; border-color: #d97706 !important; box-shadow: 0 0 0 3px rgba(245,158,11,.12); }
+  .editable:empty::before { content: attr(data-placeholder); color: #bbb; font-style: italic; font-size: .82rem; pointer-events: none; }
+
+  /* CHAMPS RÉPONSE TÂCHES */
+  .tache-response { margin: 5px 0 8px 0; min-height: 58px; background: #f0f9ff !important; border: 1.5px dashed #38bdf8 !important; border-radius: 6px; padding: 8px 12px !important; font-size: .88rem; color: #1e3a5f; outline: none; }
+  .tache-response:focus { background: #e0f2fe !important; border-color: #0284c7 !important; }
+  .tache-response:empty::before { content: attr(data-placeholder); color: #7ab8d4; font-style: italic; font-size: .82rem; pointer-events: none; }
+
+  /* AUTOÉVAL */
+  table.autoeval-table { width: 100%; border-collapse: collapse; font-size: .86rem; }
+  .autoeval-table th { background: #1B3F6E; color: white; padding: 8px 11px; text-align: center; font-size: .79rem; }
+  .autoeval-table th:first-child { text-align: left; }
+  .autoeval-table td { padding: 8px 11px; border: 1px solid #eee; vertical-align: middle; }
+  .autoeval-table tr:nth-child(even) td { background: #fafafa; }
+  .check-col { width: 78px; text-align: center; }
+  .check-cell { display: flex; justify-content: center; }
+  .check-btn { width: 29px; height: 29px; border-radius: 50%; border: 2px solid #ccc; background: white; cursor: pointer; font-size: .74rem; font-weight: 700; transition: all .2s; }
+  .check-btn.oui  { background: #22c55e; border-color: #16a34a; color: white; }
+  .check-btn.part { background: #f97316; border-color: #ea580c; color: white; }
+  .check-btn.non  { background: #ef4444; border-color: #dc2626; color: white; }
+  .eval-legend { display: flex; gap: 14px; margin-top: 9px; font-size: .79rem; color: var(--muted); justify-content: flex-end; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; }
+  .dot.oui { background: #22c55e; } .dot.part { background: #f97316; } .dot.non { background: #ef4444; }
+
+  @media print {
+    .site-header, .nav-bar { display: none !important; }
+    .section { display: block !important; }
+    .mission-body { display: flex !important; }
+    .editable, .tache-response { border: 1px solid #ddd !important; background: #fafafa !important; min-height: 38px; }
+    .editable:empty::before, .tache-response:empty::before { display: none; }
+  }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-top">
+    <img src="data:image/png;base64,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" alt="Lycée Isabelle Viviani" style="height:64px; width:auto; border-radius:4px; background:white; padding:4px;">
+    <div class="header-info">
+      <h1>Scénario pédagogique – 1ère Bac Pro Métiers de l'Accueil</h1>
+      <p>Accueil du lycée Isabelle Viviani · Épinal · Tutrice : Michèle</p>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="btn-action btn-print" onclick="window.print()">🖨️ Imprimer</button>
+    <button class="btn-action btn-pdf"   onclick="savePDF()">💾 Sauvegarder en PDF</button>
+  </div>
+  <nav class="nav-bar">
+    <button class="nav-btn info active" onclick="showSection('accueil',this)">🏫 Le contexte</button>
+    <button class="nav-btn p1" onclick="showSection('pole1',this)">Pôle 1 – Accueil physique</button>
+    <button class="nav-btn p2" onclick="showSection('pole2',this)">Pôle 2 – Accueil téléphonique</button>
+    <button class="nav-btn p3" onclick="showSection('pole3',this)">Pôle 3 – Communication écrite</button>
+  </nav>
+</header>
+
+<div class="main">
+
+  <!-- PAGE ACCUEIL -->
+  <div class="section active" id="accueil">
+    <div class="hero">
+      <div class="hero-text">
+        <div class="etab">Lycée Isabelle Viviani<br>– Épinal</div>
+        <div class="sub">
+          Scénario de formation en situation réelle<br>
+          1ère Bac Pro Métiers de l'Accueil<br>
+          Tu es stagiaire à l'accueil du lycée sous la responsabilité de ta tutrice <strong style="color:var(--accent)">Michèle</strong>.
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="badge-row">
+          <span class="badge">Accueil physique</span>
+          <span class="badge white">Standard téléphonique</span>
+          <span class="badge">Communication écrite</span>
+          <span class="badge white">Parents d'élèves</span>
+          <span class="badge">Livraisons</span>
+          <span class="badge white">Visiteurs officiels</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>📍 Ton lieu de stage</h3>
+        <ul>
+          <li>Accueil principal du lycée Isabelle Viviani, Épinal</li>
+          <li>Banque d'accueil avec standard téléphonique</li>
+          <li>Gestion des entrées, visiteurs, badges</li>
+          <li>Interface entre le public et les équipes pédagogiques</li>
+        </ul>
+      </div>
+      <div class="info-card gold">
+        <h3>👩‍💼 Ta tutrice</h3>
+        <ul>
+          <li><strong>Michèle</strong>, responsable de l'accueil</li>
+          <li>Elle t'encadre et t'évalue tout au long du stage</li>
+          <li>Tu travailles à ses côtés et sous sa supervision</li>
+          <li>N'hésite pas à lui demander si tu as un doute !</li>
+        </ul>
+      </div>
+      <div class="info-card green">
+        <h3>🕐 Horaires d'accueil</h3>
+        <ul>
+          <li>Lundi au vendredi : 7h45 – 17h30</li>
+          <li>Standard téléphonique ouvert aux mêmes horaires</li>
+          <li>Pic d'activité : 7h45–8h30 et 11h30–13h30</li>
+          <li>Vacances scolaires : accueil réduit</li>
+        </ul>
+      </div>
+      <div class="info-card purple">
+        <h3>👥 Interlocuteurs courants</h3>
+        <ul>
+          <li>Parents d'élèves (signalement absences, RDV...)</li>
+          <li>Fournisseurs & livreurs</li>
+          <li>Inspecteurs & visiteurs institutionnels</li>
+          <li>Prestataires, intervenants extérieurs</li>
+          <li>Élèves (infirmerie, oubli matériel...)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="poles-overview">
+      <div class="pole-card p1">
+        <div class="pnum">01</div>
+        <h3>Accueil physique & orientation</h3>
+        <ul>
+          <li>M1.1 – Accueillir un visiteur officiel</li>
+          <li>M1.2 – Gérer une livraison</li>
+          <li>M1.3 – Un parent pressé et inquiet</li>
+        </ul>
+      </div>
+      <div class="pole-card p2">
+        <div class="pnum">02</div>
+        <h3>Accueil téléphonique</h3>
+        <ul>
+          <li>M2.1 – Décrocher & transférer un appel</li>
+          <li>M2.2 – Signalement d'absence d'élève</li>
+          <li>M2.3 – Un correspondant difficile</li>
+        </ul>
+      </div>
+      <div class="pole-card p3">
+        <div class="pnum">03</div>
+        <h3>Communication écrite</h3>
+        <ul>
+          <li>M3.1 – Rédiger un message de suivi</li>
+          <li>M3.2 – Répondre à un mail de parent</li>
+          <li>M3.3 – Créer deux affiches sur Canva + Digipad</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="disclaimer">
+      ⚠️ <strong>Note :</strong> Les situations et personnes de ce scénario sont entièrement fictives et créées à des fins pédagogiques. Le lycée Isabelle Viviani d'Épinal est le lieu de stage réel, cité à titre de contexte pédagogique uniquement.
+    </div>
+  </div>
+
+  <!-- PÔLE 1 -->
+  <div class="section" id="pole1">
+    <div class="pole-header p1">
+      <div class="pole-number">01</div>
+      <div>
+        <h2>Pôle 1 – Accueil physique & orientation</h2>
+        <p>Compétences travaillées : accueillir avec professionnalisme, identifier la nature de la visite, orienter efficacement, gérer plusieurs situations simultanément, adopter la posture et le vocabulaire attendus dans un établissement scolaire.</p>
+      </div>
+    </div>
+
+    <!-- M1.1 -->
+    <div class="mission p1">
+      <div class="mission-header" onclick="toggleMission(this)">
+        <span class="mission-num">M1</span>
+        <div>
+          <h3>Bienvenue au lycée – Accueillir un visiteur officiel</h3>
+          <div class="sub">Posture professionnelle · Identification du visiteur · Protocole d'accueil</div>
+        </div>
+        <span class="mission-tag">Accueil VIP</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="mission-body">
+        <div class="mission-block">
+          <div class="block-title contexte">🟡 Contexte</div>
+          <div class="context-box">
+            <p>C'est un mardi matin à 9h. Tu es seul(e) à la banque d'accueil, Michèle est en pause. Un homme d'une cinquantaine d'années entre dans le hall, vêtu sobrement, attaché-case à la main. Il ne dit rien et regarde autour de lui.</p>
+            <div class="bubble">"Bonjour, je suis M. Maire, inspecteur de l'Éducation nationale. J'ai rendez-vous avec Mme Georgel, la Proviseure à 9h15."</div>
+            <p style="margin-top:10px;">Tu n'as aucune information préalable sur cette visite. Michèle t'a laissé la consigne suivante avant de partir en pause :</p>
+            <div class="bubble">"Pour tout visiteur officiel, tu vérifies son identité, tu l'invites à patienter, tu préviens immédiatement la direction et tu ne le laisses jamais aller seul dans l'établissement."</div>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title taches">🔵 Tes tâches</div>
+          <ol class="taches-list">
+            <li><strong>Tâche 1 :</strong> Accueille M. Maire avec la formule et la posture adaptées à un visiteur officiel.</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Ma formule d'accueil..."></div>
+            <li><strong>Tâche 2 :</strong> Demande-lui une pièce d'identité de manière professionnelle et sans le froisser.</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Ma formule pour demander la pièce d'identité..."></div>
+            <li><strong>Tâche 3 :</strong> Invite-le à patienter avec une formule appropriée et indique-lui où s'asseoir.</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Ma formule d'invitation à patienter..."></div>
+            <li><strong>Tâche 4 :</strong> Préviens la direction par téléphone interne. Que dis-tu exactement ?</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Ce que je dis au téléphone interne..."></div>
+            <li><strong>Tâche 5 :</strong> Complète l'annexe A1 : le registre des visiteurs.</li>
+          </ol>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title ressources">🟢 Ressources</div>
+          <div class="ressource-item">
+            <div class="res-title">📋 Ressource 1 – Protocole d'accueil d'un visiteur officiel</div>
+            <ul>
+              <li>Se lever et sourire dès l'entrée du visiteur</li>
+              <li>Formule : <em>"Bonjour Monsieur, bienvenue au lycée Isabelle Viviani. Comment puis-je vous aider ?"</em></li>
+              <li>Demander systématiquement une pièce d'identité : <em>"Pourriez-vous me présenter une pièce d'identité s'il vous plaît ?"</em></li>
+              <li>Remettre un badge visiteur et noter dans le registre</li>
+              <li>Prévenir immédiatement l'interlocuteur concerné (direction, CPE…)</li>
+              <li>Ne jamais laisser un visiteur circuler seul dans l'établissement</li>
+              <li>Accompagner ou faire accompagner jusqu'au bureau concerné</li>
+            </ul>
+          </div>
+          <div class="ressource-item" style="margin-top:10px;">
+            <div class="res-title">📞 Ressource 2 – Numéros internes du lycée (fictifs)</div>
+            <ul>
+              <li>Proviseure (Mme Georgel) : poste <strong>100</strong></li>
+              <li>Proviseure adjointe : poste <strong>101</strong></li>
+              <li>CPE : poste <strong>102</strong></li>
+              <li>Infirmerie : poste <strong>110</strong></li>
+              <li>Intendance : poste <strong>120</strong></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title annexe">🟣 Annexe A1 – Registre des visiteurs</div>
+          <div class="annexe-box">
+            <div class="ann-title">Annexe A1 – À compléter pour chaque visiteur</div>
+            <table class="annexe-table">
+              <tr><td style="width:38%"><strong>Date et heure d'arrivée</strong></td><td class="editable" contenteditable="true" data-placeholder="..."></td></tr>
+              <tr><td><strong>Nom et prénom du visiteur</strong></td><td class="editable" contenteditable="true" data-placeholder="..."></td></tr>
+              <tr><td><strong>Qualité / Fonction</strong></td><td class="editable" contenteditable="true" data-placeholder="Ex : Inspecteur EN..."></td></tr>
+              <tr><td><strong>Organisme / Structure</strong></td><td class="editable" contenteditable="true" data-placeholder="..."></td></tr>
+              <tr><td><strong>Motif de la visite</strong></td><td class="editable" contenteditable="true" data-placeholder="..."></td></tr>
+              <tr><td><strong>Interlocuteur attendu au lycée</strong></td><td class="editable" contenteditable="true" data-placeholder="..."></td></tr>
+              <tr><td><strong>Pièce d'identité vérifiée ?</strong></td><td class="editable" contenteditable="true" data-placeholder="Oui / Non"></td></tr>
+              <tr><td><strong>Badge remis ?</strong></td><td class="editable" contenteditable="true" data-placeholder="Oui / Non – N° badge : ..."></td></tr>
+              <tr><td><strong>Heure de départ</strong></td><td class="editable" contenteditable="true" data-placeholder="..."></td></tr>
+              <tr><td><strong>Signature de l'agent d'accueil</strong></td><td class="editable" contenteditable="true" data-placeholder="Ton prénom..."></td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title auto">🔴 Autoévaluation</div>
+          <table class="autoeval-table">
+            <thead><tr><th>Critère</th><th class="check-col">✅ Oui</th><th class="check-col">⚠️ Part.</th><th class="check-col">❌ Non</th></tr></thead>
+            <tbody>
+              <tr><td>Je me suis levé(e) et j'ai souri dès l'entrée de M. Maire</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai demandé une pièce d'identité de manière professionnelle</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai invité M. Maire à patienter avec une formule adaptée</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai prévenu la direction immédiatement par téléphone interne</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai complété le registre des visiteurs (annexe A1)</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+            </tbody>
+          </table>
+          <div class="eval-legend"><span><span class="dot oui"></span>Oui</span><span><span class="dot part"></span>Partiellement</span><span><span class="dot non"></span>Non</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- M1.2 -->
+    <div class="mission p1">
+      <div class="mission-header" onclick="toggleMission(this)">
+        <span class="mission-num">M2</span>
+        <div>
+          <h3>Livraison au lycée – Gérer un livreur pressé</h3>
+          <div class="sub">Réception de livraison · Bon de livraison · Orientation interne</div>
+        </div>
+        <span class="mission-tag">Livraison</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="mission-body">
+        <div class="mission-block">
+          <div class="block-title contexte">🟡 Contexte</div>
+          <div class="context-box">
+            <p>Il est 10h30, tu gères seul(e) l'accueil. Un livreur en uniforme entre en poussant un chariot avec 4 cartons. Il semble pressé et lance :</p>
+            <div class="bubble">"Bonjour, livraison pour le lycée. J'ai des fournitures pour la reprographie. Vous signez ?"</div>
+            <p style="margin-top:10px;">Tu n'as pas été prévenu(e) de cette livraison. Michèle t'a expliqué la procédure en début de stage :</p>
+            <div class="bubble">"On ne signe jamais un bon de livraison sans avoir vérifié les colis ET contacté le service concerné. Pour la reprographie c'est Mme Brun, poste 125."</div>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title taches">🔵 Tes tâches</div>
+          <ol class="taches-list">
+            <li><strong>Tâche 1 :</strong> Accueille le livreur avec une formule professionnelle et explique-lui la procédure sans le braquer.</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Ma formule d'accueil + explication de la procédure..."></div>
+            <li><strong>Tâche 2 :</strong> Contacte Mme Brun (poste 125) pour valider la livraison. Que lui dis-tu ?</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Ce que je dis à Mme Brun..."></div>
+            <li><strong>Tâche 3 :</strong> Mme Brun confirme la livraison et dit qu'elle envoie quelqu'un. Que fais-tu en attendant ?</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Ce que je fais et ce que je dis au livreur..."></div>
+            <li><strong>Tâche 4 :</strong> Complète l'annexe A2 : le bon de réception de livraison.</li>
+            <li><strong>Tâche 5 (bonus) :</strong> Un carton est visiblement abîmé. Comment le signales-tu sur le bon de livraison et que dis-tu au livreur ?</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Ma réserve sur le bon de livraison + ce que je dis..."></div>
+          </ol>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title ressources">🟢 Ressources</div>
+          <div class="ressource-item">
+            <div class="res-title">📦 Ressource 3 – Procédure de réception de livraison</div>
+            <ul>
+              <li>1. Accueillir le livreur et lui demander le bon de livraison</li>
+              <li>2. Contacter le service destinataire pour valider la livraison</li>
+              <li>3. Vérifier le nombre de colis (compter les cartons)</li>
+              <li>4. Inspecter visuellement l'état des colis</li>
+              <li>5. En cas de colis abîmé → noter une <strong>réserve</strong> sur le bon avant de signer : <em>"1 colis endommagé – sous réserve de vérification du contenu"</em></li>
+              <li>6. Signer uniquement après validation du service concerné</li>
+              <li>7. Conserver le double du bon de livraison</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title annexe">🟣 Annexe A2 – Bon de réception de livraison</div>
+          <div class="annexe-box">
+            <div class="ann-title">Annexe A2 – À compléter à chaque livraison</div>
+            <table class="annexe-table">
+              <tr><td style="width:40%"><strong>Date et heure</strong></td><td class="editable" contenteditable="true" data-placeholder="..."></td></tr>
+              <tr><td><strong>Nom du livreur / Société</strong></td><td class="editable" contenteditable="true" data-placeholder="..."></td></tr>
+              <tr><td><strong>Service destinataire</strong></td><td class="editable" contenteditable="true" data-placeholder="Ex : Reprographie..."></td></tr>
+              <tr><td><strong>Nombre de colis annoncés</strong></td><td class="editable" contenteditable="true" data-placeholder="..."></td></tr>
+              <tr><td><strong>Nombre de colis reçus</strong></td><td class="editable" contenteditable="true" data-placeholder="..."></td></tr>
+              <tr><td><strong>État des colis</strong></td><td class="editable" contenteditable="true" data-placeholder="Bon état / Colis abîmé – préciser..."></td></tr>
+              <tr><td><strong>Réserve émise ?</strong></td><td class="editable" contenteditable="true" data-placeholder="Oui / Non – Si oui, libellé exact..."></td></tr>
+              <tr><td><strong>Validation service concerné ?</strong></td><td class="editable" contenteditable="true" data-placeholder="Oui – Mme Brun / poste 125..."></td></tr>
+              <tr><td><strong>Signature agent d'accueil</strong></td><td class="editable" contenteditable="true" data-placeholder="Ton prénom..."></td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title auto">🔴 Autoévaluation</div>
+          <table class="autoeval-table">
+            <thead><tr><th>Critère</th><th class="check-col">✅ Oui</th><th class="check-col">⚠️ Part.</th><th class="check-col">❌ Non</th></tr></thead>
+            <tbody>
+              <tr><td>J'ai expliqué la procédure au livreur sans le braquer</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai contacté Mme Brun avant de signer quoi que ce soit</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai compté et inspecté les colis avant de signer</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai complété le bon de réception (annexe A2)</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>(Bonus) J'ai émis une réserve pour le colis abîmé avant de signer</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+            </tbody>
+          </table>
+          <div class="eval-legend"><span><span class="dot oui"></span>Oui</span><span><span class="dot part"></span>Partiellement</span><span><span class="dot non"></span>Non</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- M1.3 -->
+    <div class="mission p1">
+      <div class="mission-header" onclick="toggleMission(this)">
+        <span class="mission-num">M3</span>
+        <div>
+          <h3>Où est mon fils ? – Un parent pressé et inquiet</h3>
+          <div class="sub">Empathie · Confidentialité · Orientation vers le bon interlocuteur</div>
+        </div>
+        <span class="mission-tag">Parent d'élève</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="mission-body">
+        <div class="mission-block">
+          <div class="block-title contexte">🟡 Contexte</div>
+          <div class="context-box">
+            <p>Il est 14h, une femme entre rapidement dans le hall, l'air visiblement stressée :</p>
+            <div class="bubble">"Bonjour, je suis Mme Jacquot, la mère de Lucas Jacquot en Terminale PRO. Il n'est pas rentré à midi et il ne répond pas à son téléphone. Vous pouvez me dire s'il est là ? Je suis vraiment inquiète."</div>
+            <p style="margin-top:10px;">Tu ne peux pas consulter les listes d'élèves ni communiquer d'informations personnelles. Michèle t'a rappelé la règle :</p>
+            <div class="bubble">"Pour tout ce qui concerne un élève précis – présence, absence, comportement – tu orientes vers le CPE. Jamais tu ne donnes d'infos directement depuis l'accueil."</div>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title taches">🔵 Tes tâches</div>
+          <ol class="taches-list">
+            <li><strong>Tâche 1 :</strong> Accueille Mme Jacquot avec empathie, reconnaissant son inquiétude sans la minimiser.</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Ma formule d'accueil empathique..."></div>
+            <li><strong>Tâche 2 :</strong> Explique-lui pourquoi tu ne peux pas lui donner d'information directement (sans la brusquer).</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Mon explication..."></div>
+            <li><strong>Tâche 3 :</strong> Oriente-la vers le CPE (poste 102) et propose-lui de l'appeler toi-même depuis l'accueil.</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Ma proposition..."></div>
+            <li><strong>Tâche 4 :</strong> Appelle le CPE (poste 102). Que dis-tu exactement pour présenter la situation ?</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Ce que je dis au CPE..."></div>
+            <li><strong>Tâche 5 :</strong> Complète l'annexe A3 : la fiche de visite parent.</li>
+          </ol>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title ressources">🟢 Ressources</div>
+          <div class="ressource-item">
+            <div class="res-title">🔒 Ressource 4 – Confidentialité et données personnelles à l'accueil</div>
+            <ul>
+              <li>L'agent d'accueil ne peut <strong>jamais</strong> communiquer d'informations personnelles sur un élève (présence, notes, comportement, adresse…)</li>
+              <li>Toute demande concernant un élève → orienter vers le <strong>CPE</strong> ou la <strong>direction</strong></li>
+              <li>Même si le parent semble légitime → ne pas faire d'exception à cette règle</li>
+              <li>En cas d'urgence apparente (enfant en danger) → appeler immédiatement le CPE ET Michèle</li>
+              <li>Formule utile : <em>"Je comprends votre inquiétude. Pour les informations concernant votre fils, je vais vous mettre en contact avec la personne compétente."</em></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title annexe">🟣 Annexe A3 – Fiche de visite parent</div>
+          <div class="annexe-box">
+            <div class="ann-title">Annexe A3 – À compléter pour chaque visite de parent</div>
+            <table class="annexe-table">
+              <tr><td style="width:40%"><strong>Date et heure</strong></td><td class="editable" contenteditable="true" data-placeholder="..."></td></tr>
+              <tr><td><strong>Nom du parent</strong></td><td class="editable" contenteditable="true" data-placeholder="..."></td></tr>
+              <tr><td><strong>Élève concerné (nom + classe)</strong></td><td class="editable" contenteditable="true" data-placeholder="..."></td></tr>
+              <tr><td><strong>Motif de la visite</strong></td><td class="editable" contenteditable="true" data-placeholder="..."></td></tr>
+              <tr><td><strong>Interlocuteur contacté</strong></td><td class="editable" contenteditable="true" data-placeholder="Ex : CPE – poste 102..."></td></tr>
+              <tr><td><strong>Suite donnée</strong></td><td class="editable" contenteditable="true" data-placeholder="Orienté vers CPE / RDV fixé / ..."></td></tr>
+              <tr><td><strong>Signature agent d'accueil</strong></td><td class="editable" contenteditable="true" data-placeholder="Ton prénom..."></td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title auto">🔴 Autoévaluation</div>
+          <table class="autoeval-table">
+            <thead><tr><th>Critère</th><th class="check-col">✅ Oui</th><th class="check-col">⚠️ Part.</th><th class="check-col">❌ Non</th></tr></thead>
+            <tbody>
+              <tr><td>J'ai accueilli Mme Jacquot avec empathie et sans la minimiser</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>Je n'ai communiqué aucune information sur Lucas directement</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai orienté vers le CPE et proposé d'appeler moi-même</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai présenté clairement la situation au CPE par téléphone</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai complété la fiche de visite parent (annexe A3)</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+            </tbody>
+          </table>
+          <div class="eval-legend"><span><span class="dot oui"></span>Oui</span><span><span class="dot part"></span>Partiellement</span><span><span class="dot non"></span>Non</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PÔLE 2 -->
+  <div class="section" id="pole2">
+    <div class="pole-header p2">
+      <div class="pole-number">02</div>
+      <div>
+        <h2>Pôle 2 – Accueil téléphonique</h2>
+        <p>Compétences travaillées : décrocher avec la formule correcte, identifier l'interlocuteur et son besoin, transférer un appel, prendre un message, gérer un correspondant difficile avec calme et professionnalisme.</p>
+      </div>
+    </div>
+
+    <!-- M2.1 -->
+    <div class="mission p2">
+      <div class="mission-header" onclick="toggleMission(this)">
+        <span class="mission-num">M1</span>
+        <div>
+          <h3>Standard téléphonique – Décrocher et transférer</h3>
+          <div class="sub">Formule de décrochage · Identification · Transfert d'appel</div>
+        </div>
+        <span class="mission-tag">Téléphone</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="mission-body">
+        <div class="mission-block">
+          <div class="block-title contexte">🟡 Contexte</div>
+          <div class="context-box">
+            <p>Le téléphone sonne. Michèle t'a laissé seul(e) à l'accueil pour la première fois. Elle t'a rappelé :</p>
+            <div class="bubble">"On décroche avant la 3e sonnerie. La formule c'est : établissement, bonjour, prénom, je vous écoute. Toujours noter le nom de l'appelant et l'objet de l'appel avant de transférer."</div>
+            <p style="margin-top:10px;">Tu décroches. C'est <strong>M. Petit</strong>, un fournisseur de matériel informatique, qui souhaite parler à <strong>Mme Rappine</strong> de l'intendance (poste 120). Mme Rappine est disponible.</p>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title taches">🔵 Tes tâches</div>
+          <ol class="taches-list">
+            <li><strong>Tâche 1 :</strong> Rédige la formule exacte de décrochage que tu utilises.</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Ma formule de décrochage..."></div>
+            <li><strong>Tâche 2 :</strong> Identifie l'appelant et l'objet de l'appel avec les bonnes questions.</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Mes questions d'identification..."></div>
+            <li><strong>Tâche 3 :</strong> Annonce à M. Petit que tu vas le transférer avec une formule professionnelle.</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Ma formule avant le transfert..."></div>
+            <li><strong>Tâche 4 :</strong> Préviens Mme Rappine avant de transférer. Que lui dis-tu ?</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Ce que je dis à Mme Rappine..."></div>
+            <li><strong>Tâche 5 :</strong> Complète l'annexe B1 : la fiche de message téléphonique.</li>
+          </ol>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title ressources">🟢 Ressources</div>
+          <div class="ressource-item">
+            <div class="res-title">📞 Ressource 5 – Les 6 étapes de l'accueil téléphonique</div>
+            <ul>
+              <li>1. <strong>Décrocher</strong> avant la 3e sonnerie</li>
+              <li>2. <strong>Se présenter</strong> : "Lycée Isabelle Viviani, bonjour, [prénom] à l'écoute."</li>
+              <li>3. <strong>Identifier</strong> : "À qui ai-je l'honneur ? / Quel est l'objet de votre appel ?"</li>
+              <li>4. <strong>Reformuler</strong> pour confirmer : "Vous souhaitez donc joindre Mme Rappine de l'intendance, c'est bien cela ?"</li>
+              <li>5. <strong>Annoncer le transfert</strong> : "Je vous transfère, ne quittez pas."</li>
+              <li>6. <strong>Prévenir le destinataire</strong> avant de basculer l'appel</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title annexe">🟣 Annexe B1 – Fiche de message téléphonique</div>
+          <div class="annexe-box">
+            <div class="ann-title">Annexe B1 – À compléter pour tout appel entrant</div>
+            <table class="annexe-table">
+              <tr><td style="width:38%"><strong>Date et heure</strong></td><td class="editable" contenteditable="true" data-placeholder="..."></td></tr>
+              <tr><td><strong>Nom de l'appelant</strong></td><td class="editable" contenteditable="true" data-placeholder="..."></td></tr>
+              <tr><td><strong>Société / Qualité</strong></td><td class="editable" contenteditable="true" data-placeholder="..."></td></tr>
+              <tr><td><strong>Numéro de rappel</strong></td><td class="editable" contenteditable="true" data-placeholder="..."></td></tr>
+              <tr><td><strong>Destinataire de l'appel</strong></td><td class="editable" contenteditable="true" data-placeholder="..."></td></tr>
+              <tr><td><strong>Objet de l'appel</strong></td><td class="editable" contenteditable="true" data-placeholder="..."></td></tr>
+              <tr><td><strong>Suite donnée</strong></td><td class="editable" contenteditable="true" data-placeholder="Transféré / Message laissé / Rappel demandé..."></td></tr>
+              <tr><td><strong>Pris en charge par</strong></td><td class="editable" contenteditable="true" data-placeholder="Ton prénom..."></td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title auto">🔴 Autoévaluation</div>
+          <table class="autoeval-table">
+            <thead><tr><th>Critère</th><th class="check-col">✅ Oui</th><th class="check-col">⚠️ Part.</th><th class="check-col">❌ Non</th></tr></thead>
+            <tbody>
+              <tr><td>J'ai décroché avant la 3e sonnerie avec la bonne formule</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai identifié l'appelant et l'objet de l'appel</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai reformulé avant de transférer</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai prévenu Mme Rappine avant de basculer l'appel</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai complété la fiche de message (annexe B1)</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+            </tbody>
+          </table>
+          <div class="eval-legend"><span><span class="dot oui"></span>Oui</span><span><span class="dot part"></span>Partiellement</span><span><span class="dot non"></span>Non</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- M2.2 -->
+    <div class="mission p2">
+      <div class="mission-header" onclick="toggleMission(this)">
+        <span class="mission-num">M2</span>
+        <div>
+          <h3>Mon fils ne viendra pas – Signalement d'absence</h3>
+          <div class="sub">Prise de message · Informations obligatoires · Transmission CPE</div>
+        </div>
+        <span class="mission-tag">Absence élève</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="mission-body">
+        <div class="mission-block">
+          <div class="block-title contexte">🟡 Contexte</div>
+          <div class="context-box">
+            <p>Il est 7h55. Tu décroches le téléphone. C'est <strong>Mme Renard</strong>, qui appelle pour signaler l'absence de son fils <strong>Mathieu Renard</strong>, élève en 2de PRO Vente. Elle parle vite :</p>
+            <div class="bubble">"Bonjour, c'est la mère de Mathieu Renard, il sera absent aujourd'hui, il a de la fièvre. Voilà c'est tout, au revoir !"</div>
+            <p style="margin-top:10px;">Michèle t'a précisé les informations obligatoires à recueillir :</p>
+            <div class="bubble">"Pour un signalement d'absence, il nous faut : le nom et prénom de l'élève, la classe, le motif, la durée prévue, et le nom + lien de la personne qui appelle. Sans ça on ne peut pas valider l'absence."</div>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title taches">🔵 Tes tâches</div>
+          <ol class="taches-list">
+            <li><strong>Tâche 1 :</strong> Mme Renard raccroche avant que tu aies pu noter toutes les infos. Que manque-t-il ? Liste les informations manquantes.</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Informations manquantes : ..."></div>
+            <li><strong>Tâche 2 :</strong> Tu la rappelles. Quelle formule utilises-tu pour te réidentifier et expliquer pourquoi tu rappelles ?</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Ma formule de rappel..."></div>
+            <li><strong>Tâche 3 :</strong> Complète l'annexe B2 : la fiche de signalement d'absence.</li>
+            <li><strong>Tâche 4 :</strong> Transmets l'information au CPE (poste 102). Que dis-tu ?</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Ce que je dis au CPE..."></div>
+          </ol>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title annexe">🟣 Annexe B2 – Fiche de signalement d'absence</div>
+          <div class="annexe-box">
+            <div class="ann-title">Annexe B2 – À compléter pour tout signalement d'absence</div>
+            <table class="annexe-table">
+              <tr><td style="width:40%"><strong>Date et heure de l'appel</strong></td><td class="editable" contenteditable="true" data-placeholder="..."></td></tr>
+              <tr><td><strong>Nom et prénom de l'élève</strong></td><td class="editable" contenteditable="true" data-placeholder="..."></td></tr>
+              <tr><td><strong>Classe</strong></td><td class="editable" contenteditable="true" data-placeholder="..."></td></tr>
+              <tr><td><strong>Motif de l'absence</strong></td><td class="editable" contenteditable="true" data-placeholder="..."></td></tr>
+              <tr><td><strong>Durée prévue</strong></td><td class="editable" contenteditable="true" data-placeholder="Journée / 2 jours / ..."></td></tr>
+              <tr><td><strong>Nom de l'appelant</strong></td><td class="editable" contenteditable="true" data-placeholder="..."></td></tr>
+              <tr><td><strong>Lien avec l'élève</strong></td><td class="editable" contenteditable="true" data-placeholder="Mère / Père / Tuteur..."></td></tr>
+              <tr><td><strong>Numéro de rappel</strong></td><td class="editable" contenteditable="true" data-placeholder="..."></td></tr>
+              <tr><td><strong>Transmis au CPE ?</strong></td><td class="editable" contenteditable="true" data-placeholder="Oui / Non – Heure : ..."></td></tr>
+              <tr><td><strong>Pris en charge par</strong></td><td class="editable" contenteditable="true" data-placeholder="Ton prénom..."></td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title auto">🔴 Autoévaluation</div>
+          <table class="autoeval-table">
+            <thead><tr><th>Critère</th><th class="check-col">✅ Oui</th><th class="check-col">⚠️ Part.</th><th class="check-col">❌ Non</th></tr></thead>
+            <tbody>
+              <tr><td>J'ai identifié toutes les informations manquantes</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai rappelé Mme Renard avec une formule professionnelle</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>La fiche d'absence est complète avec toutes les infos requises</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai transmis l'information au CPE dans les meilleurs délais</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+            </tbody>
+          </table>
+          <div class="eval-legend"><span><span class="dot oui"></span>Oui</span><span><span class="dot part"></span>Partiellement</span><span><span class="dot non"></span>Non</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- M2.3 -->
+    <div class="mission p2">
+      <div class="mission-header" onclick="toggleMission(this)">
+        <span class="mission-num">M3</span>
+        <div>
+          <h3>Ça fait 3 fois que j'appelle ! – Le correspondant difficile</h3>
+          <div class="sub">Gestion du mécontentement · Calme · Reformulation · Escalade</div>
+        </div>
+        <span class="mission-tag">Appel difficile</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="mission-body">
+        <div class="mission-block">
+          <div class="block-title contexte">🟡 Contexte</div>
+          <div class="context-box">
+            <p>Tu décroches. C'est <strong>M. Becker</strong>, père d'un élève, qui semble très agacé dès les premières secondes :</p>
+            <div class="bubble">"Ça fait trois fois que j'appelle depuis ce matin, personne ne répond ou on me transfère et ça sonne dans le vide ! J'ai besoin de parler à quelqu'un pour un problème de bourse scolaire de mon fils. C'est urgent !"</div>
+            <p style="margin-top:10px;">Tu sais que les bourses scolaires sont gérées par <strong>Mme Rappine</strong> (intendance – poste 120), mais tu as déjà essayé de transférer un appel là-bas ce matin sans succès. Michèle n'est pas là.</p>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title taches">🔵 Tes tâches</div>
+          <ol class="taches-list">
+            <li><strong>Tâche 1 :</strong> Accueille le mécontentement de M. Becker avec empathie sans t'excuser de façon excessive.</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Ma formule d'accueil du mécontentement..."></div>
+            <li><strong>Tâche 2 :</strong> Reformule sa demande pour montrer que tu as bien compris et pour calmer l'échange.</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Ma reformulation..."></div>
+            <li><strong>Tâche 3 :</strong> Explique ce que tu vas faire concrètement (sans promettre ce que tu ne peux pas garantir).</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Ce que je lui dis + ce que je vais faire..."></div>
+            <li><strong>Tâche 4 :</strong> Prends ses coordonnées et propose un rappel par l'intendance – Mme Rappine. Complète l'annexe B3.</li>
+            <li><strong>Tâche 5 :</strong> Laisse un message écrit à Michèle pour l'informer de la situation. (Annexe B3 suite)</li>
+          </ol>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title ressources">🟢 Ressources</div>
+          <div class="ressource-item">
+            <div class="res-title">💬 Ressource 6 – Gérer un correspondant mécontent au téléphone</div>
+            <ul>
+              <li>Ne jamais raccrocher, ne jamais hausser le ton</li>
+              <li>Reconnaître l'attente sans accuser le collègue : "Je comprends que vous n'ayez pas pu joindre le service, c'est frustrant."</li>
+              <li>Reformuler : "Si je comprends bien, vous avez besoin de joindre l'intendance – Mme Rappine – pour une question de bourse, c'est bien ça ?"</li>
+              <li>Proposer une action concrète : prendre les coordonnées + demander un rappel</li>
+              <li>Ne jamais promettre un délai qu'on ne peut pas garantir</li>
+              <li>Transmettre l'information à Michèle et/ou au service concerné</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title annexe">🟣 Annexe B3 – Message de suivi + note pour Michèle</div>
+          <div class="annexe-box">
+            <div class="ann-title">Annexe B3 – Fiche de rappel à transmettre + note interne</div>
+            <table class="annexe-table">
+              <tr><th colspan="2">Fiche de demande de rappel – M. Becker</th></tr>
+              <tr><td style="width:40%"><strong>Date et heure</strong></td><td class="editable" contenteditable="true" data-placeholder="..."></td></tr>
+              <tr><td><strong>Nom de l'appelant</strong></td><td>M. Becker</td></tr>
+              <tr><td><strong>Numéro de rappel</strong></td><td class="editable" contenteditable="true" data-placeholder="À demander à M. Becker..."></td></tr>
+              <tr><td><strong>Objet de la demande</strong></td><td class="editable" contenteditable="true" data-placeholder="Bourse scolaire – fils..."></td></tr>
+              <tr><td><strong>Service à rappeler</strong></td><td>Intendance – Mme Rappine (poste 120)</td></tr>
+              <tr><td><strong>Niveau d'urgence</strong></td><td class="editable" contenteditable="true" data-placeholder="Urgent / Normal..."></td></tr>
+            </table>
+            <div style="margin-top:14px;">
+              <div class="ann-title">Note interne pour Michèle</div>
+              <div class="editable" contenteditable="true" style="min-height:80px;" data-placeholder="Rédige ici ta note pour Michèle (qui a appelé, pourquoi, ce que tu as fait, ce qui reste à faire)..."></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title auto">🔴 Autoévaluation</div>
+          <table class="autoeval-table">
+            <thead><tr><th>Critère</th><th class="check-col">✅ Oui</th><th class="check-col">⚠️ Part.</th><th class="check-col">❌ Non</th></tr></thead>
+            <tbody>
+              <tr><td>J'ai gardé mon calme malgré l'agacement de M. Becker</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai reconnu l'attente avec empathie sans accuser un collègue</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai reformulé sa demande correctement</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai proposé une action concrète sans promettre l'impossible</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai laissé une note claire pour Michèle (annexe B3)</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+            </tbody>
+          </table>
+          <div class="eval-legend"><span><span class="dot oui"></span>Oui</span><span><span class="dot part"></span>Partiellement</span><span><span class="dot non"></span>Non</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PÔLE 3 -->
+  <div class="section" id="pole3">
+    <div class="pole-header p3">
+      <div class="pole-number">03</div>
+      <div>
+        <h2>Pôle 3 – Communication écrite</h2>
+        <p>Compétences travaillées : rédiger un message de suivi clair et professionnel, répondre à un mail de parent avec le ton adapté, concevoir un affichage d'information lisible et efficace pour le hall d'accueil.</p>
+      </div>
+    </div>
+
+    <!-- M3.1 -->
+    <div class="mission p3">
+      <div class="mission-header" onclick="toggleMission(this)">
+        <span class="mission-num">M1</span>
+        <div>
+          <h3>Transmets le message – Rédiger une note de suivi interne</h3>
+          <div class="sub">Note interne · Clarté · Informations essentielles</div>
+        </div>
+        <span class="mission-tag">Écrit interne</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="mission-body">
+        <div class="mission-block">
+          <div class="block-title contexte">🟡 Contexte</div>
+          <div class="context-box">
+            <p>Ce matin, tu as reçu la visite de <strong>M. Chevalier</strong>, représentant d'une entreprise de matériel sportif, qui souhaite proposer un partenariat pour équiper le lycée. Il n'avait pas de rendez-vous. Michèle était absente. M. Chevalier a laissé sa carte de visite et demande à être rappelé avant vendredi.</p>
+            <p style="margin-top:10px;">Michèle t'a demandé de lui laisser une <strong>note de suivi</strong> complète sur son bureau pour qu'elle puisse décider de la suite à donner.</p>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title taches">🔵 Tes tâches</div>
+          <ol class="taches-list">
+            <li><strong>Tâche 1 :</strong> Identifie les informations essentielles que ta note doit contenir (liste-les avant de rédiger).</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Les informations essentielles à inclure : ..."></div>
+            <li><strong>Tâche 2 :</strong> Rédige la note de suivi complète dans l'annexe C1.</li>
+            <li><strong>Tâche 3 :</strong> Vérifie ta note avec la grille ci-dessous avant de la remettre à Michèle.</li>
+          </ol>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title ressources">🟢 Ressources</div>
+          <div class="ressource-item">
+            <div class="res-title">✍️ Ressource 7 – Les 5 informations obligatoires d'une note de suivi</div>
+            <ul>
+              <li><strong>Qui :</strong> nom, prénom, qualité et coordonnées du visiteur/appelant</li>
+              <li><strong>Quand :</strong> date et heure de la visite ou de l'appel</li>
+              <li><strong>Quoi :</strong> objet précis de la demande ou de la visite</li>
+              <li><strong>Action attendue :</strong> ce que la personne demande (rappel, RDV, réponse...)</li>
+              <li><strong>Délai :</strong> avant quand la suite doit être donnée</li>
+              <li>+ Signature de l'agent qui a rédigé la note</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title annexe">🟣 Annexe C1 – Note de suivi pour Michèle</div>
+          <div class="annexe-box">
+            <div class="ann-title">Annexe C1 – Note de suivi à rédiger</div>
+            <table class="annexe-table">
+              <tr><td style="width:35%"><strong>À l'attention de</strong></td><td>Michèle – Responsable accueil</td></tr>
+              <tr><td><strong>De la part de</strong></td><td class="editable" contenteditable="true" data-placeholder="Ton prénom..."></td></tr>
+              <tr><td><strong>Date et heure</strong></td><td class="editable" contenteditable="true" data-placeholder="..."></td></tr>
+              <tr><td><strong>Objet</strong></td><td class="editable" contenteditable="true" data-placeholder="Visite de M. ..."></td></tr>
+            </table>
+            <div class="editable" contenteditable="true" style="min-height:120px; margin-top:12px;" data-placeholder="Rédige ici le corps de ta note de suivi complète (qui, quand, quoi, action attendue, délai)..."></div>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title auto">🔴 Autoévaluation</div>
+          <table class="autoeval-table">
+            <thead><tr><th>Critère</th><th class="check-col">✅ Oui</th><th class="check-col">⚠️ Part.</th><th class="check-col">❌ Non</th></tr></thead>
+            <tbody>
+              <tr><td>J'ai inclus les coordonnées complètes de M. Chevalier</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai précisé la date, l'heure et le motif de la visite</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai clairement indiqué l'action attendue de Michèle</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai mentionné le délai (avant vendredi)</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>Ma note est claire, concise et sans faute</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+            </tbody>
+          </table>
+          <div class="eval-legend"><span><span class="dot oui"></span>Oui</span><span><span class="dot part"></span>Partiellement</span><span><span class="dot non"></span>Non</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- M3.2 -->
+    <div class="mission p3">
+      <div class="mission-header" onclick="toggleMission(this)">
+        <span class="mission-num">M2</span>
+        <div>
+          <h3>Répondre au mail d'un parent – Ton et forme professionnels</h3>
+          <div class="sub">Mail professionnel · Structure · Ton adapté · Orthographe</div>
+        </div>
+        <span class="mission-tag">Mail</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="mission-body">
+        <div class="mission-block">
+          <div class="block-title contexte">🟡 Contexte</div>
+          <div class="context-box">
+            <p>Michèle te confie la boîte mail de l'accueil pour la matinée. Tu trouves ce message reçu hier soir :</p>
+            <div class="bubble">
+              <strong>De :</strong> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="4b3b2a392e253f65262a393f22250b2e262a2227652d39">[email&#160;protected]</a><br>
+              <strong>Objet :</strong> Demande de rendez-vous – Mme Martin<br><br>
+              "Bonjour, je suis la mère de Camille Martin en 1ère PRO Commerce. Je souhaiterais rencontrer son professeur principal pour évoquer ses résultats. Pouvez-vous m'indiquer comment prendre rendez-vous ? Merci"
+            </div>
+            <p style="margin-top:10px;">Michèle t'explique : <em>"Les rendez-vous avec les professeurs principaux se font via le CPE, qui contacte ensuite le professeur. Il faut orienter Mme Martin vers cette procédure."</em></p>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title taches">🔵 Tes tâches</div>
+          <ol class="taches-list">
+            <li><strong>Tâche 1 :</strong> Identifie les éléments obligatoires d'un mail professionnel (liste-les).</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Les éléments obligatoires : ..."></div>
+            <li><strong>Tâche 2 :</strong> Rédige le mail de réponse complet à Mme Martin dans l'annexe C2.</li>
+            <li><strong>Tâche 3 :</strong> Relis ton mail avec la grille d'autoévaluation avant de l'envoyer.</li>
+          </ol>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title ressources">🟢 Ressources</div>
+          <div class="ressource-item">
+            <div class="res-title">📧 Ressource 8 – Structure d'un mail professionnel</div>
+            <ul>
+              <li><strong>Objet :</strong> clair et précis → "Réponse à votre demande de rendez-vous"</li>
+              <li><strong>Formule d'appel :</strong> "Madame," (jamais "Bonjour Madame" dans un mail formel)</li>
+              <li><strong>Introduction :</strong> accuser réception + remercier → "Nous avons bien reçu votre message et vous en remercions."</li>
+              <li><strong>Corps :</strong> répondre clairement à la demande en 2-3 phrases maximum</li>
+              <li><strong>Action :</strong> indiquer clairement ce que le destinataire doit faire</li>
+              <li><strong>Formule de politesse :</strong> "Dans l'attente de votre réponse, veuillez agréer, Madame, l'expression de nos salutations distinguées."</li>
+              <li><strong>Signature :</strong> prénom + fonction + établissement + coordonnées</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title annexe">🟣 Annexe C2 – Mail de réponse à Mme Martin</div>
+          <div class="annexe-box">
+            <div class="ann-title">Annexe C2 – Rédige le mail de réponse complet</div>
+            <table class="annexe-table">
+              <tr><td style="width:25%"><strong>De :</strong></td><td><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="96f7f5f5e3f3fffad6faeff5f3f3bbe0ffe0fff7f8ffbbf3e6fff8f7fab8f0e4">[email&#160;protected]</a></td></tr>
+              <tr><td><strong>À :</strong></td><td><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="99e9f8ebfcf7edb7f4f8ebedf0f7d9fcf4f8f0f5b7ffeb">[email&#160;protected]</a></td></tr>
+              <tr><td><strong>Objet :</strong></td><td class="editable" contenteditable="true" data-placeholder="Rédige l'objet..."></td></tr>
+            </table>
+            <div class="editable" contenteditable="true" style="min-height:200px; margin-top:12px;" data-placeholder="Rédige ici le corps complet du mail (formule d'appel, introduction, corps, action, formule de politesse, signature)..."></div>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title auto">🔴 Autoévaluation</div>
+          <table class="autoeval-table">
+            <thead><tr><th>Critère</th><th class="check-col">✅ Oui</th><th class="check-col">⚠️ Part.</th><th class="check-col">❌ Non</th></tr></thead>
+            <tbody>
+              <tr><td>J'ai utilisé la bonne formule d'appel ("Madame,")</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai accusé réception et remercié en introduction</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai expliqué clairement la procédure (via le CPE)</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai utilisé une formule de politesse complète</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>Mon mail est sans faute d'orthographe et bien structuré</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+            </tbody>
+          </table>
+          <div class="eval-legend"><span><span class="dot oui"></span>Oui</span><span><span class="dot part"></span>Partiellement</span><span><span class="dot non"></span>Non</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- M3.3 -->
+    <div class="mission p3">
+      <div class="mission-header" onclick="toggleMission(this)">
+        <span class="mission-num">M3</span>
+        <div>
+          <h3>À vos crayons numériques ! – Créer deux affiches sur Canva</h3>
+          <div class="sub">Canva · Affichage professionnel · Dépôt Digipad · Communication visuelle</div>
+        </div>
+        <span class="mission-tag">Canva + Digipad</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="mission-body">
+        <div class="mission-block">
+          <div class="block-title contexte">🟡 Contexte</div>
+          <div class="context-box">
+            <p>Michèle te confie une mission de communication visuelle pour le hall d'accueil :</p>
+            <div class="bubble">"J'ai besoin de deux affiches à imprimer et afficher dès lundi – une pour la banque d'accueil, une pour la porte d'entrée. Je veux que ce soit professionnel, aux couleurs du lycée si possible. Tu peux utiliser Canva, c'est parfait pour ça !"</div>
+            <p style="margin-top:10px;"><strong>Affiche 1</strong> : L'accueil sera fermé le <strong>mercredi 19 mars de 12h à 14h</strong> pour une réunion du personnel. En cas d'urgence, les élèves se rendent au CDI.</p>
+            <p style="margin-top:8px;"><strong>Affiche 2</strong> : Rappel des consignes pour les visiteurs – se présenter à l'accueil, présenter une pièce d'identité, porter le badge visiteur pendant toute la visite.</p>
+            <div class="bubble" style="margin-top:10px;">"Une fois terminées, dépose tes deux affiches sur ton Digipad personnel pour que je puisse les valider avant impression."</div>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title taches">🔵 Tes tâches</div>
+          <ol class="taches-list">
+            <li><strong>Tâche 1 :</strong> Avant de te lancer sur Canva, note ici les éléments indispensables de chaque affiche (public cible, message principal, infos clés, ton adapté).</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Affiche 1 – Public cible : ... / Message principal : ... / Infos clés : ... / Ton : ...&#10;✏️ Affiche 2 – Public cible : ... / Message principal : ... / Infos clés : ... / Ton : ..."></div>
+            <li><strong>Tâche 2 :</strong> Crée <strong>l'Affiche 1</strong> sur Canva (fermeture accueil 19 mars). Format recommandé : A4 portrait ou A3. Pense au titre accrocheur, aux infos clés en gros et à la signature "Accueil – Lycée Isabelle Viviani".</li>
+            <li><strong>Tâche 3 :</strong> Crée <strong>l'Affiche 2</strong> sur Canva (consignes visiteurs). Ton sobre et professionnel, pictogrammes bienvenus pour la lisibilité.</li>
+            <li><strong>Tâche 4 :</strong> Exporte tes deux affiches en PDF depuis Canva, puis <strong>dépose-les sur ton Digipad personnel</strong>.</li>
+            <li><strong>Tâche 5 :</strong> Justifie ici tes choix graphiques (couleurs, police, mise en page) pour chaque affiche en lien avec le contexte professionnel du lycée.</li>
+            <div class="tache-response editable" contenteditable="true" data-placeholder="✏️ Justification affiche 1 (couleurs, police, mise en page) : ...&#10;✏️ Justification affiche 2 : ..."></div>
+          </ol>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title ressources">🟢 Ressources</div>
+          <div class="ressource-item">
+            <div class="res-title">🎨 Ressource 9 – Créer une affiche professionnelle sur Canva</div>
+            <ul>
+              <li>Accède à <strong>canva.com</strong> et connecte-toi avec ton adresse scolaire</li>
+              <li>Choisis le format : <strong>"Affiche A4"</strong> ou <strong>"Affiche personnalisée"</strong></li>
+              <li>Utilise les modèles "Entreprise" ou "Éducation" pour un rendu professionnel</li>
+              <li>Pour exporter : clique sur <strong>"Partager" → "Télécharger"</strong> → PDF standard</li>
+              <li>⚠️ Vérifie l'orthographe avant d'exporter – Canva n'a pas de correcteur automatique fiable</li>
+            </ul>
+          </div>
+          <div class="ressource-item" style="margin-top:10px;">
+            <div class="res-title">📌 Ressource 10 – Les règles d'une affiche professionnelle efficace</div>
+            <ul>
+              <li><strong>Titre accrocheur</strong> en gros → lisible à 3 mètres</li>
+              <li><strong>Maximum 5-6 lignes</strong> de texte – phrases courtes</li>
+              <li><strong>Hiérarchie visuelle</strong> : titre > infos clés > détails > signature</li>
+              <li><strong>Ton adapté au public</strong> : sobre et formel pour les visiteurs/parents, plus direct pour les élèves</li>
+              <li><strong>Couleurs cohérentes</strong> : 2-3 couleurs maximum, éviter le fond noir avec texte fin</li>
+              <li><strong>Signature obligatoire</strong> : "Accueil – Lycée Isabelle Viviani" ou "Service Accueil"</li>
+            </ul>
+          </div>
+          <div class="ressource-item" style="margin-top:10px;">
+            <div class="res-title">📤 Ressource 11 – Déposer sur Digipad</div>
+            <ul>
+              <li>Ouvre ton Digipad personnel</li>
+              <li>Clique sur <strong>"Ajouter une note"</strong> → <strong>"Fichier"</strong></li>
+              <li>Dépose ton fichier PDF exporté depuis Canva</li>
+              <li>Ajoute un titre clair : "Affiche 1 – [Ton prénom]" et "Affiche 2 – [Ton prénom]"</li>
+              <li>Vérifie que tes deux affiches sont bien visibles sur le Digipad avant de prévenir Michèle</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title annexe">🟣 Annexe C3 – Grille de validation avant dépôt Digipad</div>
+          <div class="annexe-box">
+            <div class="ann-title">Annexe C3 – Vérifie chaque point avant de déposer sur Digipad</div>
+            <table class="annexe-table">
+              <tr><th>Critère de validation</th><th style="width:130px; text-align:center;">Affiche 1 ✅</th><th style="width:130px; text-align:center;">Affiche 2 ✅</th></tr>
+              <tr><td>Le titre est lisible à distance (grande taille)</td><td class="editable" contenteditable="true" style="text-align:center;" data-placeholder="✅ / ❌"></td><td class="editable" contenteditable="true" style="text-align:center;" data-placeholder="✅ / ❌"></td></tr>
+              <tr><td>Toutes les informations clés sont présentes (quoi / quand / où / que faire)</td><td class="editable" contenteditable="true" style="text-align:center;" data-placeholder="✅ / ❌"></td><td class="editable" contenteditable="true" style="text-align:center;" data-placeholder="✅ / ❌"></td></tr>
+              <tr><td>Le ton est adapté au public cible</td><td class="editable" contenteditable="true" style="text-align:center;" data-placeholder="✅ / ❌"></td><td class="editable" contenteditable="true" style="text-align:center;" data-placeholder="✅ / ❌"></td></tr>
+              <tr><td>Pas de fautes d'orthographe (relu 2 fois)</td><td class="editable" contenteditable="true" style="text-align:center;" data-placeholder="✅ / ❌"></td><td class="editable" contenteditable="true" style="text-align:center;" data-placeholder="✅ / ❌"></td></tr>
+              <tr><td>La signature "Accueil – Lycée Isabelle Viviani" est présente</td><td class="editable" contenteditable="true" style="text-align:center;" data-placeholder="✅ / ❌"></td><td class="editable" contenteditable="true" style="text-align:center;" data-placeholder="✅ / ❌"></td></tr>
+              <tr><td>Le fichier est exporté en PDF depuis Canva</td><td class="editable" contenteditable="true" style="text-align:center;" data-placeholder="✅ / ❌"></td><td class="editable" contenteditable="true" style="text-align:center;" data-placeholder="✅ / ❌"></td></tr>
+              <tr><td>Le fichier est déposé sur Digipad avec le bon titre</td><td class="editable" contenteditable="true" style="text-align:center;" data-placeholder="✅ / ❌"></td><td class="editable" contenteditable="true" style="text-align:center;" data-placeholder="✅ / ❌"></td></tr>
+            </table>
+            <div style="margin-top:12px; background:#fff8e1; border:1px solid #ffe082; border-radius:6px; padding:12px 16px; font-size:0.84rem; color:#555;">
+              💡 <strong>Rappel :</strong> Une fois tes deux affiches déposées sur le Digipad, préviens Michèle par un message ou en personne pour qu'elle les valide avant impression.
+            </div>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div class="block-title auto">🔴 Autoévaluation</div>
+          <table class="autoeval-table">
+            <thead><tr><th>Critère</th><th class="check-col">✅ Oui</th><th class="check-col">⚠️ Part.</th><th class="check-col">❌ Non</th></tr></thead>
+            <tbody>
+              <tr><td>J'ai planifié le contenu de chaque affiche avant de créer (Tâche 1)</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>Mes deux affiches sont créées sur Canva et ont un rendu professionnel</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai vérifié l'orthographe avant d'exporter</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>Les deux fichiers sont déposés sur le Digipad avec les bons titres</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+              <tr><td>J'ai justifié mes choix graphiques (couleurs, police, mise en page)</td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'oui')">O</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'part')">P</button></div></td><td class="check-col"><div class="check-cell"><button class="check-btn" onclick="check(this,'non')">N</button></div></td></tr>
+            </tbody>
+          </table>
+          <div class="eval-legend"><span><span class="dot oui"></span>Oui</span><span><span class="dot part"></span>Partiellement</span><span><span class="dot non"></span>Non</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function showSection(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  function toggleMission(header) {
+    header.parentElement.classList.toggle('open');
+  }
+  function savePDF() {
+    var old = document.title;
+    document.title = "Scenario_Accueil_Viviani_1MA";
+    window.print();
+    document.title = old;
+  }
+  function check(btn, type) {
+    btn.closest('.check-cell').querySelectorAll('.check-btn').forEach(b => b.classList.remove('oui','part','non'));
+    btn.classList.toggle(type);
+  }
+</script>
+</body>
+</html>
